@@ -1,5 +1,14 @@
 # Promptopia
 
+[![Next.js](https://img.shields.io/badge/Next.js-16.0-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.0-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](CONTRIBUTING.md)
+[![Status](https://img.shields.io/badge/Status-POC-orange?style=for-the-badge)](https://github.com/demarcus-crump/Promptopia)
+
 > 🚀 **Status:** Proof of Concept | ⚠️ Not production-ready
 
 AI-powered prompt enhancement platform with a visual node-based interface. Transform basic prompts into refined, context-rich prompts using a multi-agent orchestration system.
@@ -59,10 +68,12 @@ AI-powered prompt enhancement platform with a visual node-based interface. Trans
 
 - **Frontend:** Next.js 16, React 19, TypeScript
 - **Styling:** Tailwind CSS + Inline styles
-- **Canvas:** React Flow (@xyflow/react)
-- **Animations:** Framer Motion
-- **AI:** Groq API (llama-3.3-70b-versatile)
-- **Icons:** Lucide React
+- **Canvas:** React Flow (@xyflow/react) ![React Flow](https://img.shields.io/badge/React%20Flow-12.10-FF0072?logo=react&logoColor=white)
+- **Animations:** Framer Motion ![Framer Motion](https://img.shields.io/badge/Framer%20Motion-12.0-0055FF?logo=framer&logoColor=white)
+- **State Management:** Zustand ![Zustand](https://img.shields.io/badge/Zustand-5.0-443E38?logo=react&logoColor=white)
+- **3D Graphics:** Three.js + React Three Fiber ![Three.js](https://img.shields.io/badge/Three.js-181-000000?logo=three.js&logoColor=white)
+- **AI:** Groq API (llama-3.3-70b-versatile) ![Groq](https://img.shields.io/badge/Groq-API-F55036?logo=ai&logoColor=white)
+- **Icons:** Lucide React ![Lucide](https://img.shields.io/badge/Lucide-React-F56565?logo=lucide&logoColor=white)
 
 ---
 
