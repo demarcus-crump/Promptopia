@@ -1,36 +1,215 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Promptopia
 
-## Getting Started
+> 🚀 **Status:** Proof of Concept | ⚠️ Not production-ready
 
-First, run the development server:
+AI-powered prompt enhancement platform with a visual node-based interface. Transform basic prompts into refined, context-rich prompts using a multi-agent orchestration system.
+
+![Hero Screenshot](public/screenshots/hero.png)
+
+---
+
+## 🎯 Problem Statement
+
+**Problem:** Writing effective AI prompts is hard. Most users write vague, underspecified prompts that lead to mediocre AI outputs. They don't know what context to include, how to structure requests, or how to avoid ambiguity.
+
+**Solution:** Promptopia uses a 3-agent pipeline to analyze, critique, and refine prompts—with human-in-the-loop clarification when ambiguity is detected. Users see the entire enhancement process visualized as a node-based workflow.
+
+**Current Stage:** MVP demonstrating core enhancement flow; authentication and persistence planned for Phase 2.
+
+---
+
+## 👤 Use Cases
+
+### Target Use Cases
+- **Content creators & writers:** Transform simple ideas into detailed, structured prompts for blog posts, social media, or creative writing
+- **Developers learning prompt engineering:** See how prompts can be improved with proper context and structure
+- **Anyone frustrated with AI outputs:** Get better results from ChatGPT, Claude, etc. by using enhanced prompts
+
+### Potential Future Use Cases (Post-MVP)
+- **Teams sharing prompt templates:** Collaborative library across an organization
+- **API integration:** Use Promptopia as a prompt pre-processor before other AI tools
+
+### Edge Cases / Where This Doesn't Work Well
+- **Highly technical prompts** — The general-purpose Refiner may not understand domain-specific jargon
+- **Non-English prompts** — Not tested with other languages
+- **Very long prompts (1000+ words)** — Token limits may truncate output
+
+---
+
+## ✨ Features
+
+| Feature | Status |
+|---------|--------|
+| Visual node-based prompt canvas | ✅ Complete |
+| 3-agent pipeline (Router → Critic → Refiner) | ✅ Complete |
+| Real-time AI processing (Groq API) | ✅ Complete |
+| Human-in-the-loop clarification (5 types) | ✅ Complete |
+| Prompt Library (20 templates, 5 categories) | ✅ Complete |
+| Enhancement settings sidebar | ✅ Complete |
+| XP & gamification system | ✅ Complete |
+| Sound effects & micro-interactions | ✅ Complete |
+| User authentication | ❌ Not implemented |
+| Database persistence | ❌ localStorage only |
+
+![Canvas Screenshot](public/screenshots/canvas.png)
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** Next.js 16, React 19, TypeScript
+- **Styling:** Tailwind CSS + Inline styles
+- **Canvas:** React Flow (@xyflow/react)
+- **Animations:** Framer Motion
+- **AI:** Groq API (llama-3.3-70b-versatile)
+- **Icons:** Lucide React
+
+---
+
+## 💡 Why I Built This
+
+I saw a problem: people write vague prompts and get mediocre AI outputs.
+
+This project explores a solution: a visual, multi-agent system that helps users refine their prompts before sending them to AI.
+
+Built through research, iteration, and AI-assisted development.
+
+---
+
+## 📊 Success Metrics & Results
+
+| Metric | Target | Current |
+|--------|--------|---------|
+| Enhancement time | < 10 seconds | ✅ 3-5 seconds |
+| User can understand flow | Visual feedback | ✅ Node animations |
+| Clarification options | 5 distinct types | ✅ Complete |
+| Template coverage | 5 categories | ✅ 20 templates |
+
+### Design Decisions
+
+1. **Visual feedback** — Node-based UI shows each agent's processing step in real-time
+2. **Human-in-the-loop** — Clarification panel allows users to resolve ambiguity before final enhancement
+3. **Speed priority** — Chose Groq API for fast inference (3-5s vs 10-15s with other providers)
+
+---
+
+## 🚀 Quick Start
+
+See [DEMO.md](DEMO.md) for detailed walkthrough.
+
+### Prerequisites
+- Node.js 18+
+- Groq API key ([Get one free](https://console.groq.com))
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/yourusername/promptopia.git
+cd promptopia
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env.local
+# Edit .env.local and add your GROQ_API_KEY
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the URL shown in your terminal (usually http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Project Structure
 
-## Learn More
+```
+promptopia/
+├── src/
+│   ├── app/                 # Next.js App Router pages
+│   │   ├── page.tsx         # Landing page
+│   │   ├── canvas/          # Main prompt enhancement canvas
+│   │   ├── settings/        # API key & preferences
+│   │   └── api/enhance/     # AI enhancement endpoint
+│   ├── components/
+│   │   ├── nodes/           # React Flow node components
+│   │   ├── ClarificationPanel.tsx
+│   │   ├── PromptLibrary.tsx
+│   │   ├── Sidebar.tsx
+│   │   └── XPSystem.tsx
+│   ├── hooks/               # Custom React hooks
+│   └── lib/                 # Utilities & templates
+├── public/screenshots/      # App screenshots
+├── DEMO.md                  # Demo walkthrough
+├── KNOWN_ISSUES.md          # Limitations & known bugs
+└── LICENSE                  # MIT License
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔧 Configuration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Create a `.env.local` file with:
 
-## Deploy on Vercel
+```env
+GROQ_API_KEY=your_groq_api_key_here
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> ⚠️ **Security:** Never commit API keys. The `.gitignore` is configured to exclude `.env*` files.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🗺️ Roadmap & Feature Prioritization
+
+### Phase 1 — MVP (Complete ✅)
+- **Must Have:** Visual canvas, 3-agent pipeline, AI integration
+- **Must Have:** Basic clarification flow
+- **Should Have:** Prompt library, enhancement settings
+- **Could Have:** XP system, sound effects
+
+### Phase 2 — Persistence (Planned 🔄)
+- **Must Have:** User authentication (NextAuth)
+- **Must Have:** Database persistence (Supabase)
+- **Should Have:** Prompt history & favorites
+- **Could Have:** Sharing enhanced prompts
+
+### Phase 3 — Scale (Future 📋)
+- **Could Have:** Multiple AI providers (OpenAI, Anthropic)
+- **Could Have:** Team collaboration
+- **Won't Have (Intentional):** Mobile app (web-first), self-hosting
+
+---
+
+## ⚠️ Known Limitations
+
+See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for full details.
+
+Key limitations:
+- No user accounts (single-user only)
+- localStorage only (data lost on browser clear)
+- Desktop-optimized (mobile not fully tested)
+
+---
+
+## 🤝 Contributing
+
+This is a proof-of-concept project. Contributions welcome for:
+- Bug fixes
+- UI/UX improvements
+- Additional prompt templates
+- Documentation improvements
+
+---
+
+## 📄 License
+
+MIT License - See [LICENSE](LICENSE) for details.
+
+---
+
+## 🙏 Acknowledgments
+
+- Inspired by node-based interfaces like Figma, Miro, and ComfyUI
+- Powered by [Groq](https://groq.com) for fast AI inference

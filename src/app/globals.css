@@ -1,26 +1,444 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;700&family=Space+Mono:wght@400;700&family=Poppins:wght@400;500;600&family=Fira+Code:wght@400;500&family=Playfair+Display:wght@700&display=swap');
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* PRIMARY COLORS */
+  --bg-primary: #0a0e12;
+  --bg-secondary: #151b22;
+  --surface: #1f2937;
+  --text-primary: #f0f4f8;
+  --text-secondary: #9ca3af;
+
+  /* ACCENT COLORS */
+  --accent-primary: #38bdf8;
+  --accent-success: #6ee7b7;
+  --accent-caution: #fcd34d;
+  --accent-info: #a78bfa;
+
+  /* STRUCTURAL */
+  --border: #2d3748;
+  --status-error: #f87171;
+  --status-success: #34d399;
+
+  /* SHADOWS */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.15);
+  --shadow-lg: 0 12px 24px 0 rgb(0 0 0 / 0.2);
+  --glow: 0 0 20px rgba(56, 189, 248, 0.4);
+
+  /* EASING */
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 600ms;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 64px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 40px;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 28px;
+  letter-spacing: -0.01em;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all var(--duration-normal) var(--easing-standard);
+}
+
+button:hover {
+  transform: scale(1.02);
+  box-shadow: var(--glow);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font-family: 'Fira Code', monospace;
+  background: var(--bg-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* PRIMARY BUTTON */
+.btn-primary {
+  background: var(--accent-primary);
+  color: white;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* CARD STYLES */
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  border-top: 2px solid var(--accent-primary);
+}
+
+/* SKELETON LOADING */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg,
+      var(--bg-secondary) 25%,
+      var(--bg-primary) 50%,
+      var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* PULSE BREATHING */
+@keyframes pulse-breathing {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse {
+  animation: pulse-breathing 2s ease-in-out infinite;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 32px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+  }
+}
+
+/* ===================
+   ADVANCED ANIMATIONS
+   =================== */
+
+/* Node glow pulse */
+@keyframes node-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.4);
+  }
+}
+
+.node-glow {
+  animation: node-glow 2s ease-in-out infinite;
+}
+
+/* Success glow */
+@keyframes success-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(110, 231, 183, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(110, 231, 183, 0.5);
+  }
+}
+
+.success-glow {
+  animation: success-glow 2s ease-in-out infinite;
+}
+
+/* Caution pulse */
+@keyframes caution-pulse {
+
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.caution-pulse {
+  animation: caution-pulse 1s ease-in-out infinite;
+}
+
+/* Smooth entrance */
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up-fade {
+  animation: slide-up-fade 0.4s ease-out forwards;
+}
+
+/* Scale entrance */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scale-in {
+  animation: scale-in 0.3s ease-out forwards;
+}
+
+/* Floating animation */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(21, 27, 34, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(45, 55, 72, 0.5);
+}
+
+.glass-strong {
+  background: rgba(21, 27, 34, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(45, 55, 72, 0.6);
+}
+
+/* Font utilities */
+.font-brand {
+  font-family: 'Instrument Serif', serif;
+}
+
+.font-headers {
+  font-family: 'Space Mono', monospace;
+}
+
+.font-code {
+  font-family: 'Fira Code', monospace;
+}
+
+/* ===================
+   REACT FLOW OVERRIDES
+   =================== */
+
+/* Controls panel styling */
+.react-flow__controls {
+  background: rgba(21, 27, 34, 0.9) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 4px !important;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+  color: var(--text-secondary) !important;
+  fill: var(--text-secondary) !important;
+  width: 32px !important;
+  height: 32px !important;
+  transition: all 0.2s ease !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--surface) !important;
+  color: var(--accent-primary) !important;
+  fill: var(--accent-primary) !important;
+}
+
+/* Edge animations */
+.react-flow__edge-path {
+  stroke-dasharray: 5 5;
+  animation: edge-flow 1s linear infinite;
+}
+
+@keyframes edge-flow {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+/* Mini map styling */
+.react-flow__minimap {
+  background: rgba(21, 27, 34, 0.9) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+}
+
+/* Selection box */
+.react-flow__selection {
+  background: rgba(56, 189, 248, 0.1) !important;
+  border: 2px solid var(--accent-primary) !important;
+  border-radius: 8px !important;
+}
+
+/* Attribution hidden */
+.react-flow__attribution {
+  display: none !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Focus visible states */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Selection colors */
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: var(--text-primary);
 }
